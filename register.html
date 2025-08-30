@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegisterPage</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-blue-300 flex justify-center">
+    <div class="bg-blue-100  w-100 h-130 mt-20 p-4 rounded-md">
+
+
+        <form class="max-w-sm mx-auto ">
+            <div class="text-center mb-5">
+                <!-- img -->
+                <div class="flex justify-center">
+                    <img src="https://t4.ftcdn.net/jpg/00/61/06/27/360_F_61062796_NF87GPnWV0fQ2LhoYNlyjev0PocRwZj9.jpg"
+                        class="w-30 h-18" alt="bankImg">
+
+                </div> 
+                <!-- heading and para -->
+                <h1 class="text-2xl text-blue-500 mb-2 font-bold">My Bank</h1>
+                <p class="text-sm text-gray-500 mb-2 ">Create Your Account to get started</p>
+            </div>
+            <!-- user credentials -->
+            <div class="mb-5">
+                <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your
+                    Name </label>
+                <input type="text" id="username"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="" required />
+            </div>
+            <div class="mb-5">
+                <label for="" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Account
+                    Number</label>
+                <input type="number" id="accno"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    required />
+            </div>
+
+            <div class="mb-5">
+                <label for="" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your
+                    Password</label>
+                <input type="password" id="password"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-400 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="" required />
+            </div>
+             <button type="submit" onclick="register()" class="w-full mb-5 text-blue-700 bg-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Create an account</button>
+                  <p class="text-sm  text-gray-500 dark:text-gray-400">
+                      Already have an account? <a href="./login.html" class="font-medium  hover:underline dark:text-primary-500">Login here</a>
+                  </p>
+            </form>
+
+    </div>
+
+    <script>
+        function register(){
+            const bankDetails={
+                name:username.value,
+                accNo:accno.value,
+                password:password.value
+            }
+            if(bankDetails.name=="" || bankDetails.accNo=='' || bankDetails.password==''){
+                alert("Please fill the form")
+            }
+            else{
+                if(bankDetails.accNo in localStorage){
+                    alert("Already have an account!")
+                }
+                else{
+                    localStorage.setItem(bankDetails.accNo,JSON.stringify(bankDetails))
+                    alert("Account created succesfully...")
+                    window.location.href='login.html'
+
+                }
+            }
+        }
+    </script>
+
+</body>
+
+
+</html>
